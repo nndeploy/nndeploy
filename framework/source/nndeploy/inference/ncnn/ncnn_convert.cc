@@ -120,7 +120,7 @@ base::Status NcnnConvert::convertFromInferenceParam(
   dst.use_local_pool_allocator = src->use_local_pool_allocator_;
 
   // enable local memory optimization for gpu inference
-  dst.use_shader_local_memory = src->use_local_pool_allocator_;
+  dst.use_shader_local_memory = src->use_shader_local_memory_;
 
   // enable cooperative matrix optimization for gpu inference
   dst.use_cooperative_matrix = src->use_cooperative_matrix_;
