@@ -25,6 +25,10 @@ base::Status NcnnInference::init() {
       NcnnConvert::convertFromInferenceParam(ncnn_inference_param, net_.opt);
   NNDEPLOY_RETURN_ON_NEQ(status, base::kStatusCodeOk,
                          "convertFromInferenceParam failed");
+  if (ncnn_inference_param->model_value_.size() < 2) {
+    NNDEPLOY_LOGE("NCNN requires both model parameters and weights.\n");
+    return base::kStatusCodeErrorInferenceNcnn;
+  }
   std::string params = ncnn_inference_param->model_value_[0];
   std::string weights = ncnn_inference_param->model_value_[1];
   if (ncnn_inference_param->model_type_ == base::kModelTypeNcnn) {
